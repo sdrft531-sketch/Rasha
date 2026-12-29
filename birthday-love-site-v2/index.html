@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Story ❤️</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <audio id="music" src="music.mp3" loop></audio>
+
+    <!-- LOGIN -->
+    <section id="login" class="page login">
+      <div class="login-card">
+        <div class="login-heart">♥</div>
+        <h1>Our Story</h1>
+        <p>اكتبي الباسورد و يخش تغلطي فيه و متسالنيش علشان مش هقولك ❤️😂</p>
+
+        <div class="password">
+          <input type="text" maxlength="1" inputmode="numeric" />
+          <input type="text" maxlength="1" inputmode="numeric" />
+          <input type="text" maxlength="1" inputmode="numeric" />
+          <input type="text" maxlength="1" inputmode="numeric" />
+          <input type="text" maxlength="1" inputmode="numeric" />
+          <input type="text" maxlength="1" inputmode="numeric" />
+          <input type="text" maxlength="1" inputmode="numeric" />
+        </div>
+
+        <p id="error" class="error"></p>
+      </div>
+    </section>
+
+    <!-- STORY PAGE -->
+    <section id="story" class="page story hidden">
+      <button class="back-button" id="backToLogin">رجوع ←</button>
+
+      <div class="story-content">
+        <h1 class="names">SaSo <span>&</span> RashRoshty</h1>
+
+        <!-- 3D BLUE HEART -->
+        <div class="heart-container">
+          <div class="particle-heart" id="particleHeart"></div>
+        </div>
+
+        <!-- BLUE TEXT FRAME -->
+        <div class="letter-frame">
+          <div class="text-window">
+            <p id="letterText"></p>
+          </div>
+        </div>
+
+        <p id="hint" class="hint">❤️</p>
+
+        <button id="nextButton" class="main-button hidden">كمّل الحكاية</button>
+      </div>
+    </section>
+
+    <!-- PHOTO AND COUNTER PAGE -->
+    <section id="ending" class="page ending hidden">
+      <button class="back-button" id="backToStory">رجوع ←</button>
+
+      <div class="ending-content">
+        <!-- CLICKABLE HEART PHOTO -->
+        <button
+          class="photo-frame"
+          id="openPhoto"
+          aria-label="افتح معرض الذكريات"
+        >
+          <svg class="heart-photo" viewBox="0 0 300 280">
+            <defs>
+              <clipPath id="heartClip">
+                <path
+                  d="M150 270
+                  C125 245 10 165 10 85
+                  C10 5 105 -15 150 65
+                  C195 -15 290 5 290 85
+                  C290 165 175 245 150 270Z"
+                />
+              </clipPath>
+            </defs>
+
+            <image
+              href="couple.jpg"
+              x="0"
+              y="0"
+              width="300"
+              height="280"
+              preserveAspectRatio="xMidYMid slice"
+              clip-path="url(#heartClip)"
+            />
+          </svg>
+
+          <span class="photo-hint"> اضغط لعرض ذكرياتنا ❤️ </span>
+        </button>
+
+        <!-- COUNTER -->
+        <div class="counter">
+          <h3>بقالنا مع بعض</h3>
+
+          <div class="counter-grid">
+            <div class="counter-box">
+              <strong id="days">0</strong>
+              <span>يوم</span>
+            </div>
+
+            <div class="counter-box">
+              <strong id="hours">00</strong>
+              <span>ساعة</span>
+            </div>
+
+            <div class="counter-box">
+              <strong id="minutes">00</strong>
+              <span>دقيقة</span>
+            </div>
+
+            <div class="counter-box">
+              <strong id="seconds">00</strong>
+              <span>ثانية</span>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="final-line">بحبك لآخر العمر ❤️</h2>
+        <p class="signature">سعد</p>
+      </div>
+    </section>
+
+    <!-- MEMORIES GALLERY -->
+    <div id="photoViewer" class="photo-viewer hidden">
+      <!-- CLOSE BUTTON -->
+      <button id="closePhoto" class="close-photo" aria-label="إغلاق المعرض">
+        ×
+      </button>
+
+      <div class="memories-container">
+        <!-- IMAGE -->
+        <div class="memory-image-container">
+          <img id="memoryImage" src="memories/memory1.jpg" alt="Our Memory" />
+        </div>
+
+        <!-- IMAGE COUNTER -->
+        <span id="memoryCounter" class="memory-counter"> 1 / 5 </span>
+
+        <!-- CAPTION -->
+        <div class="memory-caption">
+          <h2 id="memoryTitle">أجمل ذكرى ❤️</h2>
+
+          <p id="memoryDescription">
+            كل صورة بتحكي حكاية، وكل لحظة ليها مكان خاص.
+          </p>
+        </div>
+
+        <!-- NAVIGATION -->
+        <div class="memory-navigation">
+          <button id="prevMemory" class="memory-nav" type="button">
+            ❮ السابق
+          </button>
+
+          <button id="nextMemory" class="memory-nav" type="button">
+            التالي ❯
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEART TRANSITION -->
+    <div id="heartTransition" class="heart-transition hidden">
+      <svg viewBox="0 0 100 90">
+        <defs>
+          <linearGradient
+            id="transitionHeartGradient"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
+            <stop offset="0%" stop-color="#e4fbff" />
+            <stop offset="30%" stop-color="#65dcff" />
+            <stop offset="65%" stop-color="#168bdc" />
+            <stop offset="100%" stop-color="#073b85" />
+          </linearGradient>
+        </defs>
+
+        <path
+          d="M50 85 C40 75 5 50 5 27 C5 5 32 -3 50 20 C68 -3 95 5 95 27 C95 50 60 75 50 85Z"
+        />
+      </svg>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
