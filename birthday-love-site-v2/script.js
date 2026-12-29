@@ -501,7 +501,7 @@ function startLetter() {
 
     letterText.style.transform = `translateY(${startPosition}px)`;
 
-    const duration = 120;
+    const duration = 120000;
     const startDelay = 1000;
 
     const startTime = performance.now() + startDelay;
